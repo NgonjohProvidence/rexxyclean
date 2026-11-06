@@ -475,6 +475,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     </script>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=5" defer></script>
+    <script src="language.js?v=6" defer></script>
 </body>
 </html>

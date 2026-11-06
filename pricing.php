@@ -77,6 +77,6 @@ $pricing = require __DIR__ . '/config/pricing.php';
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=5" defer></script>
+    <script src="language.js?v=6" defer></script>
 </body>
 </html>

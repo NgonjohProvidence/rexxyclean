@@ -267,6 +267,6 @@ header('X-Robots-Tag: index, follow');
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=5" defer></script>
+    <script src="language.js?v=6" defer></script>
 </body>
 </html>
