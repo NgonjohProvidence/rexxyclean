@@ -11,10 +11,12 @@ start_secure_session();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="How Bexxy Care and Clean handles information submitted through its booking form.">
     <title>Privacy notice — Bexxy Care and Clean</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -24,7 +26,7 @@ start_secure_session();
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php">About</a>
-            <a href="index.php#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
             <a href="index.php#contact">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
@@ -39,7 +41,7 @@ start_secure_session();
 
         <section>
             <h2>Information you provide</h2>
-            <p>The booking form asks for your name, email address, phone number, service address, cleaning service, room or area count, estimated cleaning duration and team size, preferred date and arrival time, optional extras, and notes.</p>
+            <p>The booking form asks for your name, email address, phone number, service address, cleaning service, room or area count, preferred cleaning duration and team size, preferred date and arrival time, optional extras, and notes.</p>
         </section>
         <section>
             <h2>How it is used</h2>
@@ -62,10 +64,16 @@ start_secure_session();
     <footer class="site-footer">
         <div class="footer-bottom page-shell">
             <p>© <span id="copyright-year">2026</span> Bexxy Care and Clean</p>
-            <a href="index.php">Return to the website</a>
+            <a class="footer-phone" href="tel:+16137102787">+1 613-710-2787</a>
+            <nav class="footer-page-links" aria-label="Footer navigation">
+                <a href="services.php">Services</a>
+                <a href="booking.php">Book a cleaning</a>
+                <a href="privacy.php">Privacy notice</a>
+                <a href="index.php">Return to the website</a>
+            </nav>
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=6" defer></script>
+    <script src="language.js?v=10" defer></script>
 </body>
 </html>

@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/config/security.php';
 start_secure_session();
-$pricing = require __DIR__ . '/config/pricing.php';
+$services = require __DIR__ . '/config/services.php';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -11,12 +11,12 @@ $pricing = require __DIR__ . '/config/pricing.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#e7ebef">
-    <meta name="description" content="See Bexxy's hourly cleaning estimates and learn how extras are quoted.">
-    <title>Cleaning prices — Bexxy Care and Clean</title>
+    <meta name="description" content="Bexxy Care and Clean provides custom cleaning quotes based on your space, priorities, and preferences.">
+    <title>Custom cleaning quotes — Bexxy Care and Clean</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -26,7 +26,7 @@ $pricing = require __DIR__ . '/config/pricing.php';
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php">About</a>
-            <a href="index.php#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php" aria-current="page">Pricing</a>
             <a href="index.php#contact">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
@@ -35,37 +35,36 @@ $pricing = require __DIR__ . '/config/pricing.php';
 
     <main class="content-page page-shell">
         <section class="content-hero">
-            <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> Hourly estimates</div>
-            <h1>Know how your<br><span class="headline-accent">estimate adds up.</span></h1>
-            <p>Each service has an estimated rate per cleaner-hour. Choose the cleaning duration and team size in the booking form to see an estimate before sending your request.</p>
-            <a class="button button-primary" href="booking.php">Get an estimate <span aria-hidden="true">↗</span></a>
+            <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span> A quote made for you</div>
+            <h1>Cleaning that fits<br><span class="headline-accent">your preferences.</span></h1>
+            <p>There are no fixed prices listed. Tell us about your space, the tasks you want, and what matters to you. Bexxy will contact you to discuss the details and agree on a custom quote before confirming your service.</p>
+            <a class="button button-primary" href="booking.php">Request a custom quote <span aria-hidden="true">↗</span></a>
         </section>
 
-        <section class="content-section" aria-labelledby="pricing-heading">
-            <div class="eyebrow">CAD per cleaner-hour</div>
-            <h2 id="pricing-heading">One clear starting<br><span class="headline-accent">point for each service.</span></h2>
+        <section class="content-section" aria-labelledby="quote-services-heading">
+            <div class="eyebrow">Services</div>
+            <h2 id="quote-services-heading">Tell us what<br><span class="headline-accent">you have in mind.</span></h2>
             <div class="pricing-grid">
-                <?php foreach ($pricing['services'] as $slug => $service): ?>
+                <?php foreach ($services as $slug => $label): ?>
                     <article class="pricing-card">
-                        <h3><?= escape_html($service['label']) ?></h3>
-                        <p class="pricing-amount"><?= escape_html($pricing['currency_label']) ?> <?= number_format($service['per_hour'], 2) ?><span> / cleaner-hour</span></p>
-                        <p>Preliminary estimate; final pricing depends on the scope and is confirmed by Bexxy.</p>
+                        <h3><?= escape_html($label) ?></h3>
+                        <p>Share your space, priorities, and preferred timing. We’ll discuss the scope and pricing with you directly.</p>
                         <a class="text-link" href="booking.php?service=<?= rawurlencode((string) $slug) ?>">Request this service <span aria-hidden="true">↗</span></a>
                     </article>
                 <?php endforeach; ?>
             </div>
         </section>
 
-        <section class="content-section content-process" aria-labelledby="pricing-formula-heading">
+        <section class="content-section content-process" aria-labelledby="quote-process-heading">
             <div>
-                <div class="eyebrow">How estimates work</div>
-                <h2 id="pricing-formula-heading">A simple<br><span class="headline-accent">calculation.</span></h2>
+                <div class="eyebrow">A straightforward conversation</div>
+                <h2 id="quote-process-heading">Your needs,<br><span class="headline-accent">your quote.</span></h2>
             </div>
             <div class="content-copy">
-                <p><strong>Estimate = hourly rate × estimated duration × number of cleaners.</strong></p>
-                <p>For example, 2.5 hours with 2 cleaners at <?= escape_html($pricing['currency_label']) ?> <?= number_format($pricing['services']['deep']['per_hour'], 2) ?> per cleaner-hour gives an estimated service subtotal of <?= escape_html($pricing['currency_label']) ?> <?= number_format(2.5 * 2 * $pricing['services']['deep']['per_hour'], 2) ?> before optional extras.</p>
-                <p>Fridge cleaning, laundry, oven cleaning, interior windows, inside cabinets, and other requested extras are quoted separately. Nothing is added for an extra until the price is discussed with you.</p>
-                <p>Rates are preliminary estimates, not an official market standard or a final quote. Bexxy will confirm scope, availability, and the final price before the service is booked. No no-show or lateness fee is currently set.</p>
+                <p>Use the booking form to describe your space, preferred service, priorities, and any extra tasks. You can also call or email Bexxy directly.</p>
+                <p>Bexxy will contact you to discuss your preferences, the work involved, availability, and pricing. No service is confirmed until you have discussed and agreed on the details.</p>
+                <p>Submitting a request does not confirm an appointment or take payment.</p>
+                <a class="text-link" href="index.php#contact">Contact Bexxy <span aria-hidden="true">↗</span></a>
             </div>
         </section>
     </main>
@@ -73,10 +72,15 @@ $pricing = require __DIR__ . '/config/pricing.php';
     <footer class="site-footer">
         <div class="footer-bottom page-shell">
             <p>© 2026 Bexxy Care and Clean</p>
-            <a href="privacy.php">Privacy notice</a>
+            <a class="footer-phone" href="tel:+16137102787">+1 613-710-2787</a>
+            <nav class="footer-page-links" aria-label="Footer navigation">
+                <a href="services.php">Services</a>
+                <a href="booking.php">Book a cleaning</a>
+                <a href="privacy.php">Privacy notice</a>
+            </nav>
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=6" defer></script>
+    <script src="language.js?v=10" defer></script>
 </body>
 </html>

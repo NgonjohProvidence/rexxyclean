@@ -57,8 +57,6 @@ CREATE TABLE `booking_requests` (
   `preferred_date` date NOT NULL,
   `arrival_time` time NOT NULL,
   `extra_services` text COLLATE utf8mb4_unicode_ci NOT NULL,
-  `estimated_total` decimal(12,2) DEFAULT NULL,
-  `currency_code` char(3) COLLATE utf8mb4_unicode_ci NOT NULL,
   `full_name` varchar(150) COLLATE utf8mb4_unicode_ci NOT NULL,
   `email` varchar(254) COLLATE utf8mb4_unicode_ci NOT NULL,
   `phone` varchar(30) COLLATE utf8mb4_unicode_ci NOT NULL,
@@ -74,9 +72,9 @@ CREATE TABLE `booking_requests` (
 -- Dumping data for table `booking_requests`
 --
 
-INSERT INTO `booking_requests` (`id`, `service`, `rooms`, `estimated_hours`, `cleaner_count`, `preferred_date`, `arrival_time`, `extra_services`, `estimated_total`, `currency_code`, `full_name`, `email`, `phone`, `service_address`, `notes`, `internal_notes`, `status`, `created_at`, `updated_at`) VALUES
-(2, 'Deep cleaning', 2, 1.5, 1, '2026-10-29', '10:00:00', '[\"Fridge cleaning\",\"Interior windows\"]', 82.50, 'CAD', 'Ngonjoh Providence', 'empprov001@gmail.com', '+237673263533', 'opposite, stade camtel, Bepanda', 'nothing', '', 'contacted', '2026-10-29 05:23:36', '2026-10-31 19:15:04'),
-(3, 'Regular maintenance', 1, 0.5, 1, '2026-11-01', '12:00:00', '[]', 20.00, 'CAD', 'Ngonjoh Providence', 'empprov001@gmail.com', '+237673263533', 'opposite, stade camtel, Bepanda', 'ok', '', 'pending', '2026-10-31 19:01:55', '2026-10-31 19:01:55');
+INSERT INTO `booking_requests` (`id`, `service`, `rooms`, `estimated_hours`, `cleaner_count`, `preferred_date`, `arrival_time`, `extra_services`, `full_name`, `email`, `phone`, `service_address`, `notes`, `internal_notes`, `status`, `created_at`, `updated_at`) VALUES
+(2, 'Deep cleaning', 2, 1.5, 1, '2026-10-29', '10:00:00', '[\"Fridge cleaning\"]', 'Ngonjoh Providence', 'empprov001@gmail.com', '+237673263533', 'opposite, stade camtel, Bepanda', 'nothing', '', 'contacted', '2026-10-29 05:23:36', '2026-10-31 19:15:04'),
+(3, 'Regular maintenance', 1, 0.5, 1, '2026-11-01', '12:00:00', '[]', 'Ngonjoh Providence', 'empprov001@gmail.com', '+237673263533', 'opposite, stade camtel, Bepanda', 'ok', '', 'pending', '2026-10-31 19:01:55', '2026-10-31 19:01:55');
 
 --
 -- Indexes for dumped tables

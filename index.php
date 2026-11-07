@@ -1,7 +1,6 @@
 <?php
 declare(strict_types=1);
 
-$pricing = require __DIR__ . '/config/pricing.php';
 header('X-Robots-Tag: index, follow');
 ?>
 <!DOCTYPE html>
@@ -20,7 +19,7 @@ header('X-Robots-Tag: index, follow');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=5">
+    <link rel="stylesheet" href="index.css?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -30,7 +29,7 @@ header('X-Robots-Tag: index, follow');
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="#home" aria-current="page">Home</a>
             <a href="about.php">About</a>
-            <a href="#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
             <a href="#contact">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
@@ -77,14 +76,14 @@ header('X-Robots-Tag: index, follow');
                     <div class="eyebrow">Our services</div>
                     <h2>Good work.<br><span class="headline-accent">Clean spaces.</span></h2>
                 </div>
-                <p>Homes, offices, rentals, and regular upkeep — see the services Bexxy offers.</p>
+                <p>Homes, offices, rentals, and regular upkeep — explore each service and see what to include in a request.</p>
+                <a class="text-link home-all-services" href="services.php">View detailed service guide <span aria-hidden="true">↗</span></a>
             </div>
             <div class="service-grid">
                 <article class="service-card service-pink">
                     <span class="service-number">01</span>
                     <div class="service-copy">
                         <h3>Residential cleaning</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['residential']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/residential-cleaning.jpg" alt="Cleaners caring for a living room floor" width="700" height="467" loading="lazy">
                             <p>Keep your house or apartment fresh with cleaning tailored to your home.</p>
@@ -96,7 +95,6 @@ header('X-Robots-Tag: index, follow');
                     <span class="service-number">02</span>
                     <div class="service-copy">
                         <h3>Deep cleaning</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['deep']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/deep-cleaning.jpg" alt="A gloved hand scrubbing a bathroom fixture" width="700" height="1050" loading="lazy">
                             <p>A detailed clean for the areas that need extra care and attention.</p>
@@ -108,7 +106,6 @@ header('X-Robots-Tag: index, follow');
                     <span class="service-number">03</span>
                     <div class="service-copy">
                         <h3>Commercial cleaning</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['commercial']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/commercial-cleaning.jpg" alt="A team cleaning a commercial dining space" width="700" height="467" loading="lazy">
                             <p>Cleaning for offices and commercial spaces to help keep your workplace tidy.</p>
@@ -120,7 +117,6 @@ header('X-Robots-Tag: index, follow');
                     <span class="service-number">04</span>
                     <div class="service-copy">
                         <h3>Move-in / move-out cleaning</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['move']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/move-cleaning.jpg" alt="A cleaner vacuuming a bright interior" width="700" height="1050" loading="lazy">
                             <p>Get your place ready for a new arrival or leave it fresh when you move out.</p>
@@ -132,7 +128,6 @@ header('X-Robots-Tag: index, follow');
                     <span class="service-number">05</span>
                     <div class="service-copy">
                         <h3>Short-term rental cleaning</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['rental']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/rental-cleaning.jpg" alt="Fresh bedding being prepared for a guest" width="700" height="1050" loading="lazy">
                             <p>Cleaning for short-term rental properties, including Airbnb listings.</p>
@@ -144,7 +139,6 @@ header('X-Robots-Tag: index, follow');
                     <span class="service-number">06</span>
                     <div class="service-copy">
                         <h3>Regular maintenance</h3>
-                        <p class="service-price"><?= escape_html($pricing['currency_label'] . ' ' . number_format($pricing['services']['maintenance']['per_hour'], 0)) ?> per cleaner-hour</p>
                         <div class="service-popover">
                             <img src="image/services/regular-maintenance.jpg" alt="A cleaner wiping a kitchen surface" width="700" height="1050" loading="lazy">
                             <p>Choose weekly or monthly visits to keep your space in good shape.</p>
@@ -173,9 +167,9 @@ header('X-Robots-Tag: index, follow');
                     <div><h3>Choose your service</h3><p>Tell us what you need and request a preferred date.</p></div>
                     <span class="step-symbol" aria-hidden="true">↗</span>
                 </a>
-                <a class="step" href="pricing.php" data-page-transition aria-label="See cleaning prices and how estimates are calculated">
+                <a class="step" href="pricing.php" data-page-transition aria-label="Learn how custom cleaning quotes work">
                     <span class="step-number">03</span>
-                    <div><h3>Review the estimate</h3><p>See hourly rates and how extras are quoted.</p></div>
+                    <div><h3>Discuss your quote</h3><p>We’ll discuss your preferences and agree on pricing directly.</p></div>
                     <span class="step-symbol" aria-hidden="true">↗</span>
                 </a>
             </div>
@@ -218,14 +212,14 @@ header('X-Robots-Tag: index, follow');
                 </details>
                 <details>
                     <summary>Can I ask for particular rooms or extra tasks?</summary>
-                    <p>Yes. Describe the rooms and priorities in your request. Optional tasks such as oven, fridge, laundry, or interior-window cleaning are discussed and quoted separately.</p>
+                    <p>Yes. Describe the rooms, priorities, and any extra tasks in your request. Bexxy will discuss your preferences and pricing with you directly.</p>
                 </details>
                 <details>
                     <summary>Does the booking form confirm my appointment?</summary>
                     <p>No. The form sends a cleaning request, not a confirmed appointment or payment. Bexxy will discuss the scope, availability, and final price with you first.</p>
                 </details>
             </div>
-            <a class="text-link home-faq-pricing" href="pricing.php">See how estimates work <span aria-hidden="true">↗</span></a>
+            <a class="text-link home-faq-pricing" href="pricing.php">Learn about custom quotes <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="content-contact home-contact page-shell" id="contact" aria-labelledby="home-contact-heading">
@@ -234,7 +228,7 @@ header('X-Robots-Tag: index, follow');
                 <h2 id="home-contact-heading">Let’s talk about<br>your cleaning needs.</h2>
                 <p>Call or email Bexxy Care and Clean with a question, or send a booking request with details about your space.</p>
                 <div class="home-contact-links">
-                    <a href="tel:+16137102787" aria-label="Call Bexxy Care and Clean at 613-710-2787">613-710-2787</a>
+                    <a href="tel:+16137102787" aria-label="Call Bexxy Care and Clean at +1 613-710-2787">+1 613-710-2787</a>
                     <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
                 </div>
             </div>
@@ -251,7 +245,7 @@ header('X-Robots-Tag: index, follow');
             </div>
             <section class="footer-column" aria-labelledby="footer-contact-heading">
                 <h2 id="footer-contact-heading">Contact</h2>
-                <a href="tel:+16137102787">613-710-2787</a>
+                <a href="tel:+16137102787">+1 613-710-2787</a>
                 <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
             </section>
             <section class="footer-column" aria-labelledby="footer-hours-heading">
@@ -263,10 +257,14 @@ header('X-Robots-Tag: index, follow');
         </div>
         <div class="footer-bottom page-shell">
             <p>© <span id="copyright-year">2026</span> Bexxy Care and Clean</p>
-            <a href="privacy.php">Privacy notice</a>
+            <nav class="footer-page-links" aria-label="Footer navigation">
+                <a href="services.php">Services</a>
+                <a href="booking.php">Book a cleaning</a>
+                <a href="privacy.php">Privacy notice</a>
+            </nav>
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=6" defer></script>
+    <script src="language.js?v=10" defer></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ require_once __DIR__ . '/config/security.php';
 require_once __DIR__ . '/config/notifications.php';
 date_default_timezone_set('America/Toronto');
 start_secure_session();
-$pricing = require __DIR__ . '/config/pricing.php';
+$service_options = require __DIR__ . '/config/services.php';
 
 function posted_string(string $key): string
 {
@@ -17,10 +17,6 @@ function text_length(string $value): int
     return function_exists('mb_strlen') ? mb_strlen($value, 'UTF-8') : strlen($value);
 }
 
-$service_options = array_map(
-    static fn (array $service): string => $service['label'],
-    $pricing['services']
-);
 $arrival_times = [];
 for ($hour = 0; $hour < 24; $hour++) {
     $value = sprintf('%02d:00', $hour);
@@ -34,7 +30,6 @@ $extra_options = [
     'Fridge cleaning',
     'Laundry',
     'Oven cleaning',
-    'Interior windows',
     'Inside cabinets',
     'Other extras listed in notes',
 ];
@@ -63,8 +58,6 @@ $customer_email_sent = !empty($_SESSION['customer_email_sent']);
 unset($_SESSION['customer_email_sent']);
 $booking_language = isset($_SESSION['booking_language']) && $_SESSION['booking_language'] === 'fr' ? 'fr' : 'en';
 unset($_SESSION['booking_language']);
-$estimated_total = null;
-
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($form as $key => $value) {
         $form[$key] = posted_string($key);
@@ -120,7 +113,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         || $estimated_hours > 24
         || abs($estimated_hours * 2 - round($estimated_hours * 2)) > 1.0e-9
     ) {
-        $errors[] = 'Enter an estimated duration from 0.5 to 24 hours in half-hour increments.';
+        $errors[] = 'Enter a preferred duration from 0.5 to 24 hours in half-hour increments.';
     }
 
     $cleaners = filter_var($form['cleaners'], FILTER_VALIDATE_INT, [
@@ -174,16 +167,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         try {
-            $estimated_total = round(
-                $pricing['services'][$form['service']]['per_hour'] * $estimated_hours * $cleaners,
-                2
-            );
             $pdo = require __DIR__ . '/config/database.php';
             $statement = $pdo->prepare(
                 'INSERT INTO booking_requests
-                    (service, rooms, estimated_hours, cleaner_count, preferred_date, arrival_time, extra_services, estimated_total, currency_code, full_name, email, phone, service_address, notes, internal_notes)
+                    (service, rooms, estimated_hours, cleaner_count, preferred_date, arrival_time, extra_services, full_name, email, phone, service_address, notes, internal_notes)
                  VALUES
-                    (:service, :rooms, :estimated_hours, :cleaner_count, :preferred_date, :arrival_time, :extra_services, :estimated_total, :currency_code, :full_name, :email, :phone, :service_address, :notes, :internal_notes)'
+                    (:service, :rooms, :estimated_hours, :cleaner_count, :preferred_date, :arrival_time, :extra_services, :full_name, :email, :phone, :service_address, :notes, :internal_notes)'
             );
             $statement->execute([
                 ':service' => $service_options[$form['service']],
@@ -193,8 +182,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':preferred_date' => $form['preferred_date'],
                 ':arrival_time' => $form['arrival_time'] . ':00',
                 ':extra_services' => json_encode($selected_extras, JSON_THROW_ON_ERROR),
-                ':estimated_total' => $estimated_total,
-                ':currency_code' => $pricing['currency_code'],
                 ':full_name' => $form['full_name'],
                 ':email' => $form['email'],
                 ':phone' => $form['phone'],
@@ -207,8 +194,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'service' => $service_options[$form['service']],
                 'estimated_hours' => $estimated_hours,
                 'cleaner_count' => $cleaners,
-                'estimated_total' => $estimated_total,
-                'currency_code' => $pricing['currency_code'],
                 'preferred_date' => $form['preferred_date'],
                 'arrival_time' => $form['arrival_time'] . ':00',
                 'rooms' => $rooms,
@@ -247,10 +232,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="theme-color" content="#e7ebef">
     <meta name="description" content="Request a Bexxy cleaning appointment in Ottawa or Gatineau.">
     <title>Book a cleaning — Bexxy Care and Clean</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css">
+    <link rel="stylesheet" href="index.css?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -260,7 +247,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php">About</a>
-            <a href="index.php#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
             <a href="index.php#contact">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
@@ -329,7 +316,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <input id="room-count" name="rooms" type="number" min="1" max="100" inputmode="numeric" placeholder="For example, 5" value="<?= escape_html($form['rooms']) ?>" required>
                     </label>
                     <label class="form-field" for="estimated-hours">
-                        <span>Estimated cleaning duration (hours) <span aria-hidden="true">*</span></span>
+                        <span>Preferred cleaning duration (hours) <span aria-hidden="true">*</span></span>
                         <input id="estimated-hours" name="estimated_hours" type="number" min="0.5" max="24" step="0.5" inputmode="decimal" placeholder="For example, 2.5" value="<?= escape_html($form['estimated_hours']) ?>" required>
                     </label>
                     <label class="form-field" for="cleaner-count">
@@ -352,14 +339,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     </div>
                 </div>
             </section>
-            <section class="price-estimate" aria-labelledby="estimate-heading" aria-live="polite">
-                <div>
-                    <h2 id="estimate-heading">Estimated total</h2>
-                    <p id="estimate-value">Select a service, duration, and team size to see an estimate.</p>
-                </div>
-                <p class="estimate-note">Rates are per cleaner-hour. The estimate uses your selected duration and team size; extras are quoted separately. Bexxy will confirm the final price and availability before the appointment is booked.</p>
-            </section>
-
             <fieldset class="booking-group extras-group">
                 <legend class="booking-group-heading">
                     <span>02</span>
@@ -406,7 +385,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </section>
 
             <div class="booking-submit">
-                <p>Your request is not confirmed until Bexxy replies to confirm the date and time. No payment is taken on this form.</p>
+                <p>Bexxy will contact you to discuss your preferences, scope, and a custom quote. Your request is not confirmed until Bexxy replies, and no payment is taken on this form.</p>
                 <button class="button button-primary" type="submit">Send booking request <span aria-hidden="true">↗</span></button>
             </div>
         </form>
@@ -414,56 +393,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <footer class="site-footer">
         <div class="footer-bottom page-shell">
             <p>© 2026 Bexxy Care and Clean · Ottawa &amp; Gatineau</p>
-            <a href="privacy.php">Privacy notice</a>
+            <a class="footer-phone" href="tel:+16137102787">+1 613-710-2787</a>
+            <nav class="footer-page-links" aria-label="Footer navigation">
+                <a href="services.php">Services</a>
+                <a href="booking.php">Book a cleaning</a>
+                <a href="privacy.php">Privacy notice</a>
+            </nav>
         </div>
     </footer>
 
     <script>
         const serviceSelect = document.querySelector("#service-type");
-        const estimatedHours = document.querySelector("#estimated-hours");
-        const cleanerCount = document.querySelector("#cleaner-count");
-        const estimateValue = document.querySelector("#estimate-value");
         const requestedService = new URLSearchParams(window.location.search).get("service");
         const serviceOptions = {
             <?php foreach ($service_options as $slug => $label): ?>
                 <?= json_encode($slug) ?>: <?= json_encode($label, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>,
             <?php endforeach; ?>
         };
-        const pricing = <?= json_encode($pricing, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_THROW_ON_ERROR) ?>;
-
-        function updateEstimate() {
-            if (!estimateValue) {
-                return;
-            }
-
-            const service = pricing.services[serviceSelect.value];
-            const hours = Number.parseFloat(estimatedHours.value);
-            const cleaners = Number.parseInt(cleanerCount.value, 10);
-            if (
-                !service
-                || !Number.isFinite(hours)
-                || hours < 0.5
-                || hours > 24
-                || !Number.isInteger(hours * 2)
-                || !Number.isInteger(cleaners)
-                || cleaners < 1
-                || cleaners > 10
-            ) {
-                estimateValue.textContent = "Select a service, duration, and team size to see an estimate.";
-                return;
-            }
-
-            const total = service.per_hour * hours * cleaners;
-            estimateValue.textContent = `${pricing.currency_label} ${new Intl.NumberFormat("en-CA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(total)}`;
-        }
-
         if (requestedService && serviceOptions[requestedService] && !serviceSelect.value) {
             serviceSelect.value = serviceOptions[requestedService];
         }
-        serviceSelect.addEventListener("change", updateEstimate);
-        estimatedHours.addEventListener("input", updateEstimate);
-        cleanerCount.addEventListener("input", updateEstimate);
-        updateEstimate();
 
         const today = new Date();
         today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
@@ -475,6 +424,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     </script>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=6" defer></script>
+    <script src="language.js?v=10" defer></script>
 </body>
 </html>

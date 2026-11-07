@@ -27,7 +27,6 @@ $dashboard_stats = [
 ];
 $monthly_bookings = [];
 $service_analytics = [];
-$estimated_value_by_currency = [];
 
 try {
     $config = private_config();
@@ -316,15 +315,6 @@ if (!empty($_SESSION['admin_logged_in'])) {
         }
         unset($service_row);
 
-        $value_statement = $pdo->query(
-            "SELECT currency_code, COUNT(*) AS booking_count, COALESCE(SUM(estimated_total), 0) AS estimated_total
-             FROM booking_requests
-             WHERE status IN ('confirmed', 'completed') AND estimated_total IS NOT NULL
-             GROUP BY currency_code
-             ORDER BY currency_code"
-        );
-        $estimated_value_by_currency = $value_statement->fetchAll();
-
         $booking_conditions = [];
         $booking_parameters = [];
         if ($status_filter !== 'all') {
@@ -353,7 +343,7 @@ if (!empty($_SESSION['admin_logged_in'])) {
         $total = (int) $count_statement->fetchColumn();
         $total_pages = max(1, (int) ceil($total / $page_size));
         $page = min($page, $total_pages);
-        $booking_sql = 'SELECT id, service, rooms, estimated_hours, cleaner_count, preferred_date, arrival_time, extra_services, estimated_total, currency_code, full_name, email, phone, service_address, notes, internal_notes, status, created_at
+        $booking_sql = 'SELECT id, service, rooms, estimated_hours, cleaner_count, preferred_date, arrival_time, extra_services, full_name, email, phone, service_address, notes, internal_notes, status, created_at
                         FROM booking_requests' . $where_clause;
         $booking_sql .= ' ORDER BY created_at DESC, id DESC LIMIT :limit OFFSET :offset';
         $statement = $pdo->prepare($booking_sql);
@@ -562,30 +552,6 @@ $csrf_token = new_csrf_token();
                         </div>
                     <?php endif; ?>
                 </article>
-                <article class="admin-analytics-card admin-value-card">
-                    <div class="admin-analytics-heading">
-                        <div>
-                            <div class="eyebrow">Confirmed work</div>
-                            <h2>Estimated value</h2>
-                        </div>
-                        <span class="admin-analytics-caption">Confirmed + completed</span>
-                    </div>
-                    <?php if (!$estimated_value_by_currency): ?>
-                        <p class="admin-analytics-empty">There is no estimated value for confirmed or completed requests yet.</p>
-                    <?php else: ?>
-                        <div class="admin-value-list">
-                            <?php foreach ($estimated_value_by_currency as $value_row): ?>
-                                <?php $value_decimals = $value_row['currency_code'] === 'CAD' ? 2 : 0; ?>
-                                <div class="admin-value-row">
-                                    <span class="admin-value-currency"><?= escape_html((string) $value_row['currency_code']) ?></span>
-                                    <strong><?= escape_html(number_format((float) $value_row['estimated_total'], $value_decimals)) ?></strong>
-                                    <span class="admin-value-count"><?= (int) $value_row['booking_count'] ?> request<?= (int) $value_row['booking_count'] === 1 ? '' : 's' ?></span>
-                                </div>
-                            <?php endforeach; ?>
-                        </div>
-                        <p class="admin-value-note">Estimates only—not collected revenue or invoices.</p>
-                    <?php endif; ?>
-                </article>
             </section>
             <section class="admin-workspace" aria-labelledby="requests-heading">
                 <div class="admin-workspace-heading">
@@ -643,9 +609,8 @@ $csrf_token = new_csrf_token();
                                 <div><dt>Service</dt><dd><?= escape_html((string) $booking['service']) ?></dd></div>
                                 <div><dt>Rooms / areas</dt><dd><?= (int) $booking['rooms'] ?></dd></div>
                                 <?php if ($booking['estimated_hours'] !== null): ?>
-                                    <div><dt>Estimated duration</dt><dd><?= escape_html(rtrim(rtrim(number_format((float) $booking['estimated_hours'], 1), '0'), '.')) ?> hours with <?= (int) $booking['cleaner_count'] ?> cleaner(s)</dd></div>
+                                    <div><dt>Preferred duration</dt><dd><?= escape_html(rtrim(rtrim(number_format((float) $booking['estimated_hours'], 1), '0'), '.')) ?> hours with <?= (int) $booking['cleaner_count'] ?> cleaner(s)</dd></div>
                                 <?php endif; ?>
-                                <div><dt>Estimated total</dt><dd><?= $booking['estimated_total'] === null ? 'To be quoted' : escape_html((string) $booking['currency_code'] . ' ' . number_format((float) $booking['estimated_total'], $booking['currency_code'] === 'CAD' ? 2 : 0)) ?></dd></div>
                                 <div><dt>Preferred date</dt><dd><?= escape_html(date('F j, Y', strtotime((string) $booking['preferred_date']))) ?></dd></div>
                                 <div><dt>Arrival time</dt><dd><?= escape_html(date('g:i a', strtotime((string) $booking['arrival_time']))) ?></dd></div>
                                 <div><dt>Email</dt><dd><a href="mailto:<?= escape_html((string) $booking['email']) ?>"><?= escape_html((string) $booking['email']) ?></a></dd></div>

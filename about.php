@@ -12,10 +12,12 @@ start_secure_session();
     <meta name="theme-color" content="#e7ebef">
     <meta name="description" content="Learn about Bexxy Care and Clean’s residential, commercial, deep, move, rental, and recurring cleaning services in Ottawa and Gatineau.">
     <title>About Bexxy — Bexxy Care and Clean</title>
+    <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=6">
+    <link rel="stylesheet" href="index.css?v=8">
 </head>
 <body>
     <header class="site-header">
@@ -25,7 +27,7 @@ start_secure_session();
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php" aria-current="page">About</a>
-            <a href="index.php#services">Services</a>
+            <a href="services.php">Services</a>
             <a href="pricing.php">Pricing</a>
             <a href="index.php#contact">Contact</a>
             <a class="nav-cta" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
@@ -80,6 +82,7 @@ start_secure_session();
                     <p>Ask about recurring cleaning to help keep your space in good shape. Share whether you are considering weekly or monthly visits.</p>
                 </article>
             </div>
+            <a class="text-link about-services-link" href="services.php">Explore each service in detail <span aria-hidden="true">↗</span></a>
         </section>
 
         <section class="about-approach content-section" id="about-approach" aria-labelledby="about-process-heading">
@@ -87,7 +90,7 @@ start_secure_session();
                 <div class="eyebrow">A clear, simple process</div>
                 <h2 id="about-process-heading">Start with what<br><span class="headline-accent">you need.</span></h2>
                 <p>We make it easy to explain the job before deciding on a service.</p>
-                <a class="text-link" href="pricing.php">View rates and estimates <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="pricing.php">Learn about custom quotes <span aria-hidden="true">↗</span></a>
             </div>
             <ol class="about-steps">
                 <li>
@@ -111,7 +114,7 @@ start_secure_session();
                 <h2 id="about-contact-heading">Let’s talk about your space.</h2>
                 <p>Have a question before you send a request? Call or email Bexxy Care and Clean.</p>
                 <div class="about-contact-links">
-                    <a href="tel:+16137102787">613-710-2787</a>
+                    <a href="tel:+16137102787">+1 613-710-2787</a>
                     <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
                 </div>
             </div>
@@ -127,22 +130,26 @@ start_secure_session();
             </div>
             <section class="footer-column" aria-labelledby="about-footer-contact-heading">
                 <h2 id="about-footer-contact-heading">Contact</h2>
-                <a href="tel:+16137102787">613-710-2787</a>
+                <a href="tel:+16137102787">+1 613-710-2787</a>
                 <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
             </section>
             <section class="footer-column" aria-labelledby="about-footer-links-heading">
                 <h2 id="about-footer-links-heading">Explore</h2>
-                <a href="index.php#services">Cleaning services</a>
-                <a href="pricing.php">Pricing and estimates</a>
+                <a href="services.php">Cleaning services</a>
+                <a href="pricing.php">Custom quotes</a>
                 <a href="booking.php">Send a request</a>
             </section>
         </div>
         <div class="footer-bottom page-shell">
             <p>© <span id="copyright-year">2026</span> Bexxy Care and Clean</p>
-            <a href="privacy.php">Privacy notice</a>
+            <nav class="footer-page-links" aria-label="Footer navigation">
+                <a href="services.php">Services</a>
+                <a href="booking.php">Book a cleaning</a>
+                <a href="privacy.php">Privacy notice</a>
+            </nav>
         </div>
     </footer>
     <script src="navigation.js" defer></script>
-    <script src="language.js?v=6" defer></script>
+    <script src="language.js?v=10" defer></script>
 </body>
 </html>
