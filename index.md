@@ -2,6 +2,12 @@
 
 Residential, deep, commercial, move-in and move-out, short-term rental, and regular maintenance cleaning in Ottawa and Gatineau.
 
+## Quick facts
+- Service area: Ottawa, Ontario and Gatineau, Quebec.
+- Availability: 24 hours a day, seven days a week; preferred times are confirmed directly.
+- Languages: English and French.
+- Quotes: Pricing is customized to the space, scope, and preferences.
+
 ## Services
 - Residential cleaning for houses and apartments.
 - Deep cleaning for areas that need extra attention.

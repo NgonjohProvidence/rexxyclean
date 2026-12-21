@@ -22,12 +22,12 @@ header('X-Robots-Tag: noindex, nofollow');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
 </head>
 <body>
     <header class="site-header">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <a class="nav-cta" href="index.php">Back to home <span aria-hidden="true">↗</span></a>
     </header>

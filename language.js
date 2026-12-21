@@ -1,6 +1,10 @@
 (() => {
     const translations = {
         "Home": "Accueil",
+        "Professional cleaning · Ottawa & Gatineau": "Nettoyage professionnel · Ottawa et Gatineau",
+        "Professional cleaning for homes, offices, and short-term rentals across Ottawa and Gatineau. Tell us what you need and we’ll help plan the right clean.": "Nettoyage professionnel pour les maisons, les bureaux et les locations à court terme à Ottawa et Gatineau. Dites-nous ce qu’il vous faut et nous vous aiderons à planifier le bon service.",
+        "English & French": "Anglais et français",
+        "Seven days a week": "Sept jours sur sept",
         "About": "À propos","our":" notre","priority":" priorité","cleaning":" nettoyage","for":" pour","homes":" maisons","offices":" bureaux","and":" et",
         "short-term rentals":" locations à court terme",
         "Tell us what you need and we’ll help plan the right clean.":"Dites-nous ce qu’il vous faut et nous vous aiderons à planifier le bon service.",

@@ -9,21 +9,43 @@ start_secure_session();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#e7ebef">
+    <meta name="theme-color" content="#08295f">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="description" content="Learn about Bexxy Care and Clean’s residential, commercial, deep, move, rental, and recurring cleaning services in Ottawa and Gatineau.">
     <title>About Bexxy — Bexxy Care and Clean</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/about.php">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="Bexxy Care and Clean">
+    <meta property="og:title" content="About Bexxy Care and Clean">
+    <meta property="og:description" content="Learn about Bexxy's cleaning services for homes, workplaces, and rentals in Ottawa and Gatineau.">
+    <meta property="og:url" content="https://bexxycareandclean.ca/about.php">
+    <meta property="og:image" content="https://bexxycareandclean.ca/image/bexxy-room.png">
+    <meta property="og:image:alt" content="A professional cleaner carefully cleaning a bright window">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
     <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "AboutPage", "@id": "https://bexxycareandclean.ca/about.php#webpage", "url": "https://bexxycareandclean.ca/about.php", "name": "About Bexxy Care and Clean", "about": {"@id": "https://bexxycareandclean.ca/#organization"}, "inLanguage": "en-CA"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bexxycareandclean.ca/"},
+          {"@type": "ListItem", "position": 2, "name": "About", "item": "https://bexxycareandclean.ca/about.php"}
+        ]}
+      ]
+    }
+    </script>
 </head>
 <body>
     <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
             <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -50,7 +72,7 @@ start_secure_session();
                 </div>
             </div>
             <figure class="about-hero-image">
-                <img src="image/bexxy-room.png" alt="A Bexxy cleaner carefully cleaning a bright window" width="768" height="1160" fetchpriority="high">
+                <img src="image/bexxy-room.png" alt="A Bexxy cleaner carefully cleaning a bright window" width="768" height="1152" fetchpriority="high">
                 <figcaption>Care for the spaces you use every day.</figcaption>
             </figure>
         </section>
@@ -129,7 +151,7 @@ start_secure_session();
     <footer class="site-footer">
         <div class="footer-content page-shell">
             <div class="footer-intro">
-                <a class="brand footer-brand" href="index.php" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="480" height="140"></a>
+                <a class="brand footer-brand" href="index.php" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="1200" height="350"></a>
                 <p>Cleaning for homes, workplaces, and short-term rentals in Ottawa and Gatineau.</p>
             </div>
             <section class="footer-column" aria-labelledby="about-footer-contact-heading">
@@ -153,7 +175,7 @@ start_secure_session();
             </nav>
         </div>
     </footer>
-    <script src="navigation.js?v=2" defer></script>
-    <script src="language.js?v=12" defer></script>
+    <script src="navigation.js?v=3" defer></script>
+    <script src="language.js?v=13" defer></script>
 </body>
 </html>

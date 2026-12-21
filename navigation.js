@@ -6,6 +6,26 @@
     const primaryNavId = navToggle?.getAttribute("aria-controls");
     const primaryNav = primaryNavId ? document.getElementById(primaryNavId) : null;
 
+    const publicHeader = document.querySelector(".site-header--public");
+    const mainContent = document.querySelector("main");
+
+    if (publicHeader && mainContent && !document.querySelector(".skip-link")) {
+        mainContent.id ||= "main-content";
+        const skipLink = document.createElement("a");
+        skipLink.className = "skip-link";
+        skipLink.href = `#${mainContent.id}`;
+        skipLink.textContent = "Skip to main content";
+        document.body.prepend(skipLink);
+    }
+
+    if (publicHeader && !document.querySelector(".mobile-action-bar")) {
+        const mobileActions = document.createElement("aside");
+        mobileActions.className = "mobile-action-bar";
+        mobileActions.setAttribute("aria-label", "Quick contact options");
+        mobileActions.innerHTML = '<a class="mobile-action-call" href="tel:+16132291045"><span aria-hidden="true">&#9742;</span> Call</a><a class="mobile-action-book" href="booking.php">Request a cleaning <span aria-hidden="true">&rarr;</span></a>';
+        document.body.append(mobileActions);
+    }
+
     if (navToggle && navHeader && primaryNav) {
         const closeNavigation = () => {
             navToggle.setAttribute("aria-expanded", "false");

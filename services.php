@@ -9,19 +9,66 @@ start_secure_session();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#e7ebef">
-    <meta name="description" content="Explore Bexxy Care and Clean's residential, deep, commercial, move-in and move-out, short-term rental, and regular maintenance cleaning services in Ottawa and Gatineau.">
-    <title>Cleaning services — Bexxy Care and Clean</title>
+    <meta name="theme-color" content="#08295f">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Explore residential, deep, commercial, move-in, rental, and recurring cleaning in Ottawa and Gatineau. Request a custom quote from Bexxy.">
+    <title>Cleaning Services in Ottawa &amp; Gatineau | Bexxy Care and Clean</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/services.php">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="Bexxy Care and Clean">
+    <meta property="og:title" content="Cleaning Services in Ottawa &amp; Gatineau">
+    <meta property="og:description" content="Residential, deep, commercial, move-in, rental, and recurring cleaning from Bexxy Care and Clean.">
+    <meta property="og:url" content="https://bexxycareandclean.ca/services.php">
+    <meta property="og:image" content="https://bexxycareandclean.ca/image/services/residential-cleaning.jpg">
+    <meta property="og:image:width" content="700">
+    <meta property="og:image:height" content="467">
+    <meta property="og:image:alt" content="Professional residential cleaning service">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "CollectionPage",
+          "@id": "https://bexxycareandclean.ca/services.php#webpage",
+          "url": "https://bexxycareandclean.ca/services.php",
+          "name": "Cleaning Services in Ottawa and Gatineau",
+          "description": "Residential, deep, commercial, move-in, rental, and recurring cleaning services.",
+          "about": {"@id": "https://bexxycareandclean.ca/#organization"},
+          "inLanguage": "en-CA"
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bexxycareandclean.ca/"},
+            {"@type": "ListItem", "position": 2, "name": "Cleaning services", "item": "https://bexxycareandclean.ca/services.php"}
+          ]
+        },
+        {
+          "@type": "ItemList",
+          "name": "Bexxy cleaning services",
+          "itemListElement": [
+            {"@type": "ListItem", "position": 1, "item": {"@type": "Service", "name": "Residential cleaning", "url": "https://bexxycareandclean.ca/services.php#residential"}},
+            {"@type": "ListItem", "position": 2, "item": {"@type": "Service", "name": "Deep cleaning", "url": "https://bexxycareandclean.ca/services.php#deep"}},
+            {"@type": "ListItem", "position": 3, "item": {"@type": "Service", "name": "Commercial cleaning", "url": "https://bexxycareandclean.ca/services.php#commercial"}},
+            {"@type": "ListItem", "position": 4, "item": {"@type": "Service", "name": "Move-in and move-out cleaning", "url": "https://bexxycareandclean.ca/services.php#move"}},
+            {"@type": "ListItem", "position": 5, "item": {"@type": "Service", "name": "Short-term rental cleaning", "url": "https://bexxycareandclean.ca/services.php#rental"}},
+            {"@type": "ListItem", "position": 6, "item": {"@type": "Service", "name": "Regular maintenance cleaning", "url": "https://bexxycareandclean.ca/services.php#maintenance"}}
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
     <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
             <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -213,7 +260,7 @@ start_secure_session();
     <footer class="site-footer">
         <div class="footer-content page-shell">
             <div class="footer-intro">
-                <a class="brand footer-brand" href="index.php" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="480" height="140"></a>
+                <a class="brand footer-brand" href="index.php" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="1200" height="350"></a>
                 <p>Cleaning for homes, workplaces, and short-term rentals in Ottawa and Gatineau.</p>
             </div>
             <section class="footer-column" aria-labelledby="services-footer-contact-heading">
@@ -237,7 +284,7 @@ start_secure_session();
             </nav>
         </div>
     </footer>
-    <script src="navigation.js?v=2" defer></script>
-    <script src="language.js?v=12" defer></script>
+    <script src="navigation.js?v=3" defer></script>
+    <script src="language.js?v=13" defer></script>
 </body>
 </html>

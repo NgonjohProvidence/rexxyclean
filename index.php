@@ -17,24 +17,33 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#e7ebef">
-    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#08295f">
+    <meta name="robots" content="index, follow, max-image-preview:large">
     <meta name="description" content="Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau. Request a custom cleaning quote from Bexxy Care and Clean.">
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="Bexxy Care and Clean">
     <meta property="og:title" content="Bexxy Care and Clean | Cleaning in Ottawa &amp; Gatineau">
     <meta property="og:description" content="Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau. Request a custom cleaning quote.">
     <meta property="og:url" content="https://bexxycareandclean.ca/">
-    <meta property="og:image" content="https://bexxycareandclean.ca/image/bexxy-logo.png">
-    <meta name="twitter:card" content="summary">
+    <meta property="og:image" content="https://bexxycareandclean.ca/image/services/residential-cleaning.jpg">
+    <meta property="og:image:width" content="700">
+    <meta property="og:image:height" content="467">
+    <meta property="og:image:alt" content="Professional residential cleaning service">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bexxy Care and Clean | Cleaning in Ottawa &amp; Gatineau">
+    <meta name="twitter:description" content="Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau.">
+    <meta name="twitter:image" content="https://bexxycareandclean.ca/image/services/residential-cleaning.jpg">
     <title>Bexxy Care and Clean | Cleaning in Ottawa &amp; Gatineau</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/">
     <link rel="shortcut icon" href="image/bexxy-logo.png" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
     <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
+    <link rel="preload" as="image" href="image/bexxy-room.png" fetchpriority="high">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -48,6 +57,14 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
           "telephone": "+16132291045",
           "email": "bexxycare.and.clean26@gmail.com",
           "logo": "https://bexxycareandclean.ca/image/bexxy-logo.png",
+          "image": "https://bexxycareandclean.ca/image/bexxy-room.png",
+          "knowsLanguage": ["en", "fr"],
+          "openingHoursSpecification": {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "opens": "00:00",
+            "closes": "23:59"
+          },
           "areaServed": [
             {"@type": "City", "name": "Ottawa"},
             {"@type": "City", "name": "Gatineau"}
@@ -58,6 +75,18 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
             "telephone": "+16132291045",
             "email": "bexxycare.and.clean26@gmail.com",
             "availableLanguage": ["English", "French"]
+          },
+          "hasOfferCatalog": {
+            "@type": "OfferCatalog",
+            "name": "Cleaning services",
+            "itemListElement": [
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Residential cleaning"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Deep cleaning"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Commercial cleaning"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Move-in and move-out cleaning"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Short-term rental cleaning"}},
+              {"@type": "Offer", "itemOffered": {"@type": "Service", "name": "Regular maintenance cleaning"}}
+            ]
           }
         },
         {
@@ -130,9 +159,10 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
     </script>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header class="site-header site-header--public">
         <a class="brand" href="#home" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
             <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -147,16 +177,21 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
         </nav>
     </header>
 
-    <main>
+    <main id="main-content">
         <section class="hero page-shell" id="home">
             <div class="hero-copy">
-                <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span>Clean and bright · Ottawa &amp; Gatineau</div>
+                <div class="eyebrow"><span class="eyebrow-star" aria-hidden="true">✳</span>Professional cleaning · Ottawa &amp; Gatineau</div>
                 <h1>Your space,<br><span class="headline-accent">our priority.</span></h1>
-                <p class="hero-description">Reliable cleaning for homes, offices, and short-term rentals. Tell us what you need and we’ll help plan the right clean.</p>
+                <p class="hero-description">Professional cleaning for homes, offices, and short-term rentals across Ottawa and Gatineau. Tell us what you need and we’ll help plan the right clean.</p>
                 <div class="hero-actions">
                     <a class="button button-primary" href="booking.php">Book now <span aria-hidden="true">↗</span></a>
                     <a class="text-link" href="#services">Explore our services <span aria-hidden="true">↓</span></a>
                 </div>
+                <ul class="hero-proof-list" aria-label="Service highlights">
+                    <li><span aria-hidden="true">&#10003;</span> Custom quotes</li>
+                    <li><span aria-hidden="true">&#10003;</span> English &amp; French</li>
+                    <li><span aria-hidden="true">&#10003;</span> Seven days a week</li>
+                </ul>
             </div>
             <div class="hero-art">
                 <div class="art-orbit orbit-one" aria-hidden="true"></div>
@@ -165,7 +200,7 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
                 <div class="sparkle sparkle-two" aria-hidden="true">✦</div>
                 <div class="sparkle sparkle-three" aria-hidden="true">✧</div>
                 <div class="art-label"><span class="label-dot"></span> A little care goes a long way</div>
-                <img class="room-photo" src="image/bexxy-room.png" alt="Bexxy cleaning team member carefully cleaning a bright window" width="768" height="1160" fetchpriority="high">
+                <img class="room-photo" src="image/bexxy-room.png" alt="Bexxy cleaning team member carefully cleaning a bright window" width="768" height="1152" fetchpriority="high">
                 <div class="clean-card">
                     <span class="clean-card-icon" aria-hidden="true">✧</span>
                     <span><strong>That just-cleaned feeling</strong><small>It’s a Bexxy kind of day</small></span>
@@ -372,10 +407,10 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
 
     </main>
 
-    <footer class="site-footer" id="contact">
+    <footer class="site-footer">
         <div class="footer-content page-shell">
             <div class="footer-intro">
-                <a class="brand footer-brand" href="#home" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="480" height="140"></a>
+                <a class="brand footer-brand" href="#home" aria-label="Bexxy Care and Clean home"><img src="image/download.png" alt="" width="1200" height="350"></a>
                 <p>Reliable home, office, and rental cleaning in Ottawa and Gatineau. From regular upkeep to deep and move-related cleans, Bexxy helps keep your space fresh.</p>
             </div>
             <section class="footer-column" aria-labelledby="footer-contact-heading">
@@ -399,7 +434,7 @@ if (stripos($acceptHeader, 'text/markdown') !== false) {
             </nav>
         </div>
     </footer>
-    <script src="navigation.js?v=2" defer></script>
-    <script src="language.js?v=12" defer></script>
+    <script src="navigation.js?v=3" defer></script>
+    <script src="language.js?v=13" defer></script>
 </body>
 </html>

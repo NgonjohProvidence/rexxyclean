@@ -370,12 +370,12 @@ $csrf_token = new_csrf_token();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>Booking dashboard — Bexxy Care and Clean</title>
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
 </head>
 <body>
     <header class="site-header">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <nav class="primary-nav" aria-label="Main navigation">
             <a href="index.php">View website</a>
@@ -676,6 +676,6 @@ $csrf_token = new_csrf_token();
             </section>
         <?php endif; ?>
     </main>
-    <script src="navigation.js?v=2" defer></script>
+    <script src="navigation.js?v=3" defer></script>
 </body>
 </html>

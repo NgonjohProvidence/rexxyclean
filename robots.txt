@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin.php
+Disallow: /receipt.php
+Disallow: /image/flyer.jpeg
 Content-Signal: search=yes, ai-train=yes
 Sitemap: https://bexxycareandclean.ca/sitemap.xml

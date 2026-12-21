@@ -9,6 +9,8 @@ start_secure_session();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08295f">
+    <meta name="robots" content="index, follow">
     <meta name="description" content="How Bexxy Care and Clean handles information submitted through its booking form.">
     <title>Privacy notice — Bexxy Care and Clean</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/privacy.php">
@@ -17,12 +19,12 @@ start_secure_session();
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
 </head>
 <body>
     <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
             <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -77,7 +79,7 @@ start_secure_session();
             </nav>
         </div>
     </footer>
-    <script src="navigation.js?v=2" defer></script>
-    <script src="language.js?v=12" defer></script>
+    <script src="navigation.js?v=3" defer></script>
+    <script src="language.js?v=13" defer></script>
 </body>
 </html>

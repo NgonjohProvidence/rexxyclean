@@ -45,6 +45,26 @@ summary:focus-visible {
     outline-offset: 4px;
 }
 
+.skip-link {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 100;
+    padding: 11px 16px;
+    border-radius: 10px;
+    color: #fff;
+    background: #08295f;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 22%);
+    font-size: 0.82rem;
+    font-weight: 700;
+    transform: translateY(-150%);
+    transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
 .visually-hidden {
     position: absolute;
     width: 1px;
@@ -265,6 +285,39 @@ h3 {
     flex-wrap: wrap;
     align-items: center;
     gap: 25px;
+}
+
+.hero-proof-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px 16px;
+    margin: 24px 0 0;
+    padding: 0;
+    color: #586a7d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    list-style: none;
+}
+
+.hero-proof-list li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.hero-proof-list li span {
+    display: grid;
+    width: 18px;
+    height: 18px;
+    place-items: center;
+    border-radius: 50%;
+    color: #08295f;
+    background: rgb(47 202 54 / 18%);
+    font-size: 0.65rem;
+}
+
+.mobile-action-bar {
+    display: none;
 }
 
 .button-primary {
@@ -4295,66 +4348,13 @@ h3 {
     }
 }
 
-.site-header,
-.site-header--public,
-.brand,
-.primary-nav,
-.site-header--public .primary-nav,
-.language-switch,
-.language-switch button,
-.primary-nav > a:not(.nav-cta),
-.nav-cta,
-.button,
-.nav-toggle,
-.room-photo,
-.clean-card,
-.service-card .service-popover,
-.service-popover img,
-.step,
-.home-work-showcase,
-.home-work-gallery figure,
-.content-card,
-.home-service-guide .content-card,
-.about-services .content-card,
-.pricing-card,
-.content-contact,
-.home-faq-list details,
-.booking-form,
-.price-estimate,
-.booking-alert,
-.admin-booking,
-.admin-stat,
-.admin-workspace,
-.admin-workspace .admin-empty,
-.admin-analytics-card,
-.admin-value-row,
-.hero,
-.trust-bar,
-.service-card,
-.how-section,
-.home-contact,
-.about-page .about-hero,
-.about-hero-image::before,
-.about-hero-image img,
-.about-approach,
-.about-steps li,
-.about-contact,
-.services-page-hero,
-.service-detail,
-.service-detail-image,
-.service-detail-reverse .service-detail-image,
-.service-detail-copy > .service-detail-fit,
-.services-page-note,
-.services-page-contact {
-    border-radius: 0;
-}
-
 .site-header {
     top: 0;
     width: 100%;
     max-width: none;
     margin-inline: 0;
     padding-inline: max(32px, calc((100vw - 1160px) / 2));
+    border-radius: 0 0 22px 22px;
 }
 
 @media (max-width: 900px) {
@@ -4364,9 +4364,14 @@ h3 {
 }
 
 @media (max-width: 640px) {
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
     .site-header {
         width: 100%;
         padding-inline: 18px;
+        border-radius: 0 0 17px 17px;
     }
 
     .site-header--public .primary-nav {
@@ -4374,5 +4379,48 @@ h3 {
         right: 0;
         left: 0;
         width: 100%;
+    }
+
+    .mobile-action-bar {
+        position: fixed;
+        right: 10px;
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        left: 10px;
+        z-index: 20;
+        display: grid;
+        grid-template-columns: 0.65fr 1.35fr;
+        gap: 7px;
+        padding: 7px;
+        border: 1px solid rgb(255 255 255 / 18%);
+        border-radius: 18px;
+        background: rgb(8 41 95 / 96%);
+        box-shadow: 0 14px 40px rgb(1 28 71 / 28%);
+        backdrop-filter: blur(14px);
+    }
+
+    .mobile-action-bar a {
+        display: inline-flex;
+        min-height: 48px;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border-radius: 12px;
+        font-size: 0.76rem;
+        font-weight: 800;
+    }
+
+    .mobile-action-call {
+        color: #fff;
+        background: rgb(255 255 255 / 10%);
+    }
+
+    .mobile-action-book {
+        color: #08295f;
+        background: #c8f36a;
+    }
+
+    .hero-proof-list {
+        gap: 9px 12px;
+        margin-top: 21px;
     }
 }

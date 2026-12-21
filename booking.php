@@ -229,21 +229,43 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#e7ebef">
-    <meta name="description" content="Request a Bexxy cleaning appointment in Ottawa or Gatineau.">
-    <title>Book a cleaning — Bexxy Care and Clean</title>
+    <meta name="theme-color" content="#08295f">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="description" content="Request cleaning in Ottawa or Gatineau. Share your space and preferred time; Bexxy Care and Clean will follow up about availability.">
+    <title>Book a Cleaning | Ottawa &amp; Gatineau | Bexxy Care and Clean</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/booking.php">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:site_name" content="Bexxy Care and Clean">
+    <meta property="og:title" content="Book a Cleaning in Ottawa or Gatineau">
+    <meta property="og:description" content="Share your space and preferred time. Bexxy will follow up to discuss availability and your custom quote.">
+    <meta property="og:url" content="https://bexxycareandclean.ca/booking.php">
+    <meta property="og:image" content="https://bexxycareandclean.ca/image/bexxy-room.png">
+    <meta property="og:image:alt" content="A professional cleaner carefully cleaning a bright window">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
     <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=14">
+    <link rel="stylesheet" href="index.css?v=15">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {"@type": "ContactPage", "@id": "https://bexxycareandclean.ca/booking.php#webpage", "url": "https://bexxycareandclean.ca/booking.php", "name": "Request a Cleaning", "about": {"@id": "https://bexxycareandclean.ca/#organization"}, "inLanguage": "en-CA"},
+        {"@type": "BreadcrumbList", "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://bexxycareandclean.ca/"},
+          {"@type": "ListItem", "position": 2, "name": "Request a cleaning", "item": "https://bexxycareandclean.ca/booking.php"}
+        ]}
+      ]
+    }
+    </script>
 </head>
 <body>
     <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
-            <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
+            <img src="image/download.png" alt="Bexxy Care and Clean" width="1200" height="350">
         </a>
         <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
             <span class="nav-toggle-icon" aria-hidden="true"></span>
@@ -427,7 +449,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             console.error("Could not read the saved language preference.", error);
         }
     </script>
-    <script src="navigation.js?v=2" defer></script>
-    <script src="language.js?v=12" defer></script>
+    <script src="navigation.js?v=3" defer></script>
+    <script src="language.js?v=13" defer></script>
 </body>
 </html>
