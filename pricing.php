@@ -13,17 +13,21 @@ $services = require __DIR__ . '/config/services.php';
     <meta name="theme-color" content="#e7ebef">
     <meta name="description" content="Bexxy Care and Clean provides custom cleaning quotes based on your space, priorities, and preferences.">
     <title>Custom cleaning quotes — Bexxy Care and Clean</title>
+    <link rel="canonical" href="https://bexxycareandclean.ca/pricing.php">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=8">
+    <link rel="stylesheet" href="index.css?v=14">
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
             <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
         </a>
-        <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php">About</a>
             <a href="services.php">Services</a>
@@ -72,7 +76,7 @@ $services = require __DIR__ . '/config/services.php';
     <footer class="site-footer">
         <div class="footer-bottom page-shell">
             <p>© 2026 Bexxy Care and Clean</p>
-            <a class="footer-phone" href="tel:+16137102787">+1 613-710-2787</a>
+            <a class="footer-phone" href="tel:+16132291045">+1 613-229-1045</a>
             <nav class="footer-page-links" aria-label="Footer navigation">
                 <a href="services.php">Services</a>
                 <a href="booking.php">Book a cleaning</a>
@@ -80,7 +84,7 @@ $services = require __DIR__ . '/config/services.php';
             </nav>
         </div>
     </footer>
-    <script src="navigation.js" defer></script>
-    <script src="language.js?v=10" defer></script>
+    <script src="navigation.js?v=2" defer></script>
+    <script src="language.js?v=12" defer></script>
 </body>
 </html>

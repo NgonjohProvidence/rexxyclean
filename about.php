@@ -12,19 +12,23 @@ start_secure_session();
     <meta name="theme-color" content="#e7ebef">
     <meta name="description" content="Learn about Bexxy Care and Clean’s residential, commercial, deep, move, rental, and recurring cleaning services in Ottawa and Gatineau.">
     <title>About Bexxy — Bexxy Care and Clean</title>
+    <link rel="canonical" href="https://bexxycareandclean.ca/about.php">
     <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
     <link rel="icon" type="image/png" sizes="32x32" href="image/bexxy-logo.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=8">
+    <link rel="stylesheet" href="index.css?v=14">
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header site-header--public">
         <a class="brand" href="index.php" aria-label="Bexxy Care and Clean home">
             <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
         </a>
-        <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
             <a href="index.php">Home</a>
             <a href="about.php" aria-current="page">About</a>
             <a href="services.php">Services</a>
@@ -114,7 +118,7 @@ start_secure_session();
                 <h2 id="about-contact-heading">Let’s talk about your space.</h2>
                 <p>Have a question before you send a request? Call or email Bexxy Care and Clean.</p>
                 <div class="about-contact-links">
-                    <a href="tel:+16137102787">+1 613-710-2787</a>
+                    <a href="tel:+16132291045">+1 613-229-1045</a>
                     <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
                 </div>
             </div>
@@ -130,7 +134,7 @@ start_secure_session();
             </div>
             <section class="footer-column" aria-labelledby="about-footer-contact-heading">
                 <h2 id="about-footer-contact-heading">Contact</h2>
-                <a href="tel:+16137102787">+1 613-710-2787</a>
+                <a href="tel:+16132291045">+1 613-229-1045</a>
                 <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
             </section>
             <section class="footer-column" aria-labelledby="about-footer-links-heading">
@@ -149,7 +153,7 @@ start_secure_session();
             </nav>
         </div>
     </footer>
-    <script src="navigation.js" defer></script>
-    <script src="language.js?v=10" defer></script>
+    <script src="navigation.js?v=2" defer></script>
+    <script src="language.js?v=12" defer></script>
 </body>
 </html>

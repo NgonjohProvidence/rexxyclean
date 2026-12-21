@@ -2,6 +2,15 @@
 declare(strict_types=1);
 
 header('X-Robots-Tag: index, follow');
+header('Vary: Accept');
+header('Link: <https://bexxycareandclean.ca/llms.txt>; rel="alternate"; type="text/plain"');
+
+$acceptHeader = $_SERVER['HTTP_ACCEPT'] ?? '';
+if (stripos($acceptHeader, 'text/markdown') !== false) {
+    header('Content-Type: text/markdown; charset=UTF-8');
+    readfile(__DIR__ . '/index.md');
+    exit;
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -10,8 +19,14 @@ header('X-Robots-Tag: index, follow');
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#e7ebef">
     <meta name="robots" content="index, follow">
-    <meta name="description" content="Bexxy Care and Clean provides home, deep, office, move-out, rental, and recurring cleaning in Ottawa and Gatineau, 24/7.">
-    <title>Bexxy Care and Clean — Ottawa &amp; Gatineau</title>
+    <meta name="description" content="Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau. Request a custom cleaning quote from Bexxy Care and Clean.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bexxy Care and Clean | Cleaning in Ottawa &amp; Gatineau">
+    <meta property="og:description" content="Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau. Request a custom cleaning quote.">
+    <meta property="og:url" content="https://bexxycareandclean.ca/">
+    <meta property="og:image" content="https://bexxycareandclean.ca/image/bexxy-logo.png">
+    <meta name="twitter:card" content="summary">
+    <title>Bexxy Care and Clean | Cleaning in Ottawa &amp; Gatineau</title>
     <link rel="canonical" href="https://bexxycareandclean.ca/">
     <link rel="shortcut icon" href="image/bexxy-logo.png" type="image/x-icon">
     <link rel="apple-touch-icon" sizes="180x180" href="image/bexxy-logo.png">
@@ -19,14 +34,110 @@ header('X-Robots-Tag: index, follow');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=8">
+    <link rel="stylesheet" href="index.css?v=14">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": ["Organization", "LocalBusiness"],
+          "@id": "https://bexxycareandclean.ca/#organization",
+          "name": "Bexxy Care and Clean",
+          "url": "https://bexxycareandclean.ca/",
+          "description": "Cleaning services for homes, workplaces, and short-term rentals in Ottawa and Gatineau.",
+          "telephone": "+16132291045",
+          "email": "bexxycare.and.clean26@gmail.com",
+          "logo": "https://bexxycareandclean.ca/image/bexxy-logo.png",
+          "areaServed": [
+            {"@type": "City", "name": "Ottawa"},
+            {"@type": "City", "name": "Gatineau"}
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "telephone": "+16132291045",
+            "email": "bexxycare.and.clean26@gmail.com",
+            "availableLanguage": ["English", "French"]
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://bexxycareandclean.ca/#website",
+          "url": "https://bexxycareandclean.ca/",
+          "name": "Bexxy Care and Clean",
+          "publisher": {"@id": "https://bexxycareandclean.ca/#organization"},
+          "inLanguage": "en-CA"
+        },
+        {
+          "@type": "Service",
+          "@id": "https://bexxycareandclean.ca/services.php#services",
+          "name": "Cleaning services in Ottawa and Gatineau",
+          "serviceType": [
+            "Residential cleaning",
+            "Deep cleaning",
+            "Commercial cleaning",
+            "Move-in and move-out cleaning",
+            "Short-term rental cleaning",
+            "Regular maintenance cleaning"
+          ],
+          "provider": {"@id": "https://bexxycareandclean.ca/#organization"},
+          "areaServed": [
+            {"@type": "City", "name": "Ottawa"},
+            {"@type": "City", "name": "Gatineau"}
+          ],
+          "url": "https://bexxycareandclean.ca/services.php"
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://bexxycareandclean.ca/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Which areas does Bexxy serve?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Bexxy Care and Clean serves Ottawa and Gatineau. Include your service location in the booking request so the team can discuss availability."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is cleaning available 24/7?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Service is available 24 hours a day, seven days a week. Send your preferred date and arrival time; Bexxy will confirm the appointment with you."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I ask for particular rooms or extra tasks?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Describe the rooms, priorities, and any extra tasks in your request. Bexxy will discuss your preferences and pricing with you directly."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the booking form confirm my appointment?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No. The form sends a cleaning request, not a confirmed appointment or payment. Bexxy will discuss the scope, availability, and final price with you first."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body>
-    <header class="site-header">
+    <header class="site-header site-header--public">
         <a class="brand" href="#home" aria-label="Bexxy Care and Clean home">
             <img src="image/download.png" alt="Bexxy Care and Clean" width="480" height="140">
         </a>
-        <nav class="primary-nav" aria-label="Main navigation">
+        <button class="nav-toggle" type="button" aria-controls="primary-navigation" aria-expanded="false" aria-label="Toggle navigation menu">
+            <span class="nav-toggle-icon" aria-hidden="true"></span>
+        </button>
+        <nav class="primary-nav" id="primary-navigation" aria-label="Main navigation">
             <a href="#home" aria-current="page">Home</a>
             <a href="about.php">About</a>
             <a href="services.php">Services</a>
@@ -198,6 +309,30 @@ header('X-Robots-Tag: index, follow');
             </div>
         </section>
 
+        <section class="home-work-showcase page-shell" aria-labelledby="home-work-heading">
+            <div class="work-showcase-heading">
+                <div>
+                    <div class="eyebrow">Bathroom cleaning</div>
+                    <h2 id="home-work-heading">Care in the<br><span class="headline-accent">details.</span></h2>
+                </div>
+                <p>A closer look at the setup and bathroom details that help leave sinks, counters, and fixtures feeling fresh.</p>
+            </div>
+            <div class="home-work-gallery">
+                <figure>
+                    <img src="bex/materials-disinfectant.jpeg" alt="Cleaning products arranged beside a bathroom sink" width="1600" height="900" loading="lazy" decoding="async">
+                    <figcaption>Bathroom cleaning setup</figcaption>
+                </figure>
+                <figure>
+                    <img src="bex/sink.jpeg" alt="Bathroom sink and vanity with a clear, wiped surface" width="1600" height="900" loading="lazy" decoding="async">
+                    <figcaption>A fresh sink and vanity</figcaption>
+                </figure>
+                <figure>
+                    <img src="bex/toilet-after.jpeg" alt="Clean toilet and tiled bathroom floor" width="900" height="1600" loading="lazy" decoding="async">
+                    <figcaption>Freshened bathroom fixture</figcaption>
+                </figure>
+            </div>
+        </section>
+
         <section class="content-section home-faq page-shell" aria-labelledby="home-faq-heading">
             <div class="eyebrow">Helpful details</div>
             <h2 id="home-faq-heading">Before you<br><span class="headline-accent">send a request.</span></h2>
@@ -228,7 +363,7 @@ header('X-Robots-Tag: index, follow');
                 <h2 id="home-contact-heading">Let’s talk about<br>your cleaning needs.</h2>
                 <p>Call or email Bexxy Care and Clean with a question, or send a booking request with details about your space.</p>
                 <div class="home-contact-links">
-                    <a href="tel:+16137102787" aria-label="Call Bexxy Care and Clean at +1 613-710-2787">+1 613-710-2787</a>
+                    <a href="tel:+16132291045" aria-label="Call Bexxy Care and Clean at +1 613-229-1045">+1 613-229-1045</a>
                     <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
                 </div>
             </div>
@@ -245,7 +380,7 @@ header('X-Robots-Tag: index, follow');
             </div>
             <section class="footer-column" aria-labelledby="footer-contact-heading">
                 <h2 id="footer-contact-heading">Contact</h2>
-                <a href="tel:+16137102787">+1 613-710-2787</a>
+                <a href="tel:+16132291045">+1 613-229-1045</a>
                 <a href="mailto:bexxycare.and.clean26@gmail.com">bexxycare.and.clean26@gmail.com</a>
             </section>
             <section class="footer-column" aria-labelledby="footer-hours-heading">
@@ -264,7 +399,7 @@ header('X-Robots-Tag: index, follow');
             </nav>
         </div>
     </footer>
-    <script src="navigation.js" defer></script>
-    <script src="language.js?v=10" defer></script>
+    <script src="navigation.js?v=2" defer></script>
+    <script src="language.js?v=12" defer></script>
 </body>
 </html>

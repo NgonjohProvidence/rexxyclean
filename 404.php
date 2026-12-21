@@ -22,7 +22,7 @@ header('X-Robots-Tag: noindex, nofollow');
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="index.css?v=8">
+    <link rel="stylesheet" href="index.css?v=14">
 </head>
 <body>
     <header class="site-header">
@@ -51,7 +51,7 @@ header('X-Robots-Tag: noindex, nofollow');
 
     <footer class="not-found-footer page-shell">
         <p>© 2026 Bexxy Care and Clean</p>
-        <a class="footer-phone" href="tel:+16137102787">+1 613-710-2787</a>
+        <a class="footer-phone" href="tel:+16132291045">+1 613-229-1045</a>
         <nav class="footer-page-links" aria-label="Footer navigation">
             <a href="services.php">Services</a>
             <a href="booking.php">Book a cleaning</a>

@@ -1,0 +1,16 @@
+# Bexxy Care and Clean
+
+> Cleaning services for homes, workplaces, and short-term rentals in Ottawa and Gatineau, Canada.
+
+## Main pages
+- [Home](https://bexxycareandclean.ca/): Overview of services, service area, contact details, and common booking questions.
+- [About Bexxy](https://bexxycareandclean.ca/about.php): How the cleaning service works and what customers can expect.
+- [Cleaning services](https://bexxycareandclean.ca/services.php): Residential, deep, commercial, move-in and move-out, short-term rental, and regular maintenance cleaning.
+- [Custom quotes](https://bexxycareandclean.ca/pricing.php): How quotes are discussed based on the space, requested work, and preferences.
+- [Request a cleaning](https://bexxycareandclean.ca/booking.php): Submit a cleaning request for follow-up. A request is not a confirmed appointment or payment.
+- [Privacy notice](https://bexxycareandclean.ca/privacy.php): Information about data submitted through the booking form.
+
+## Contact
+- Phone: +1 613-229-1045
+- Email: bexxycare.and.clean26@gmail.com
+- Service area: Ottawa and Gatineau

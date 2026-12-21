@@ -120,7 +120,7 @@
         "24 hours a day": "24 heures sur 24",
         "Seven days a week": "Sept jours sur sept",
         "Privacy notice": "Avis de confidentialité",
-        "+1 613-710-2787": "+1 613-710-2787",
+        "+1 613-229-1045": "+1 613-229-1045",
         "A bit about Bexxy": "Quelques mots sur Bexxy",
         "A little less": "Un peu moins",
         "to ": "de ",
@@ -370,20 +370,28 @@
         "Regular maintenance": "Entretien régulier",
         "Enter a preferred duration from 0.5 to 24 hours in half-hour increments.": "Indiquez une durée souhaitée de 0,5 à 24 heures par tranches d’une demi-heure.",
         "Choose a team size from 1 to 10 cleaners.": "Choisissez une équipe de 1 à 10 préposés.",
-        "Bexxy will contact you to discuss your preferences, scope, and a custom quote. Your request is not confirmed until Bexxy replies, and no payment is taken on this form.": "Bexxy communiquera avec vous pour discuter de vos préférences, de la portée du service et d’un devis personnalisé. Votre demande n’est confirmée qu’après la réponse de Bexxy et aucun paiement n’est effectué au moyen de ce formulaire."
+        "Bexxy will contact you to discuss your preferences, scope, and a custom quote. Your request is not confirmed until Bexxy replies, and no payment is taken on this form.": "Bexxy communiquera avec vous pour discuter de vos préférences, de la portée du service et d’un devis personnalisé. Votre demande n’est confirmée qu’après la réponse de Bexxy et aucun paiement n’est effectué au moyen de ce formulaire.",
+        "Bathroom cleaning": "Nettoyage de salle de bain",
+        "Care in the": "Le souci du",
+        "details.": "détail.",
+        "A closer look at the setup and bathroom details that help leave sinks, counters, and fixtures feeling fresh.": "Un aperçu de la préparation et des détails qui aident à garder les lavabos, les comptoirs et les équipements de salle de bain frais et propres.",
+        "Bathroom cleaning setup": "Préparation du nettoyage de salle de bain",
+        "A fresh sink and vanity": "Un lavabo et un meuble-lavabo propres",
+        "Freshened bathroom fixture": "Un équipement de salle de bain rafraîchi"
     };
 
     const attributeTranslations = {
         "Bexxy Care and Clean home": "Accueil de Bexxy Care and Clean",
         "Main navigation": "Navigation principale",
+        "Toggle navigation menu": "Ouvrir ou fermer le menu de navigation",
         "Book residential cleaning": "Réserver un nettoyage résidentiel",
         "Book deep cleaning": "Réserver un nettoyage en profondeur",
         "Book commercial cleaning": "Réserver un nettoyage commercial",
         "Book move-in or move-out cleaning": "Réserver un nettoyage avant ou après déménagement",
         "Book short-term rental cleaning": "Réserver un nettoyage de location à court terme",
         "Book regular maintenance cleaning": "Réserver un entretien régulier",
-        "Bexxy Care and Clean provides home, deep, office, move-out, rental, and recurring cleaning in Ottawa and Gatineau, 24/7.": "Bexxy Care and Clean offre des services de nettoyage résidentiel, en profondeur, de bureaux, avant ou après déménagement, de locations et d’entretien régulier à Ottawa et Gatineau, 24 h/24 et 7 j/7.",
-        "Call Bexxy Care and Clean at +1 613-710-2787": "Appelez Bexxy Care and Clean au +1 613-710-2787",
+        "Residential, deep, office, move-in and rental cleaning in Ottawa and Gatineau. Request a custom cleaning quote from Bexxy Care and Clean.": "Services de nettoyage résidentiel, en profondeur, de bureaux, avant ou après déménagement et de locations à Ottawa et Gatineau. Demandez un devis personnalisé à Bexxy Care and Clean.",
+        "Call Bexxy Care and Clean at +1 613-229-1045": "Appelez Bexxy Care and Clean au +1 613-229-1045",
         "Learn about Bexxy Care and Clean and the homes, workplaces, and rentals it serves.": "Découvrez Bexxy Care and Clean et les maisons, lieux de travail et locations desservis.",
         "Explore Bexxy Care and Clean's residential, deep, commercial, move-in and move-out, short-term rental, and regular maintenance cleaning services in Ottawa and Gatineau.": "Découvrez les services de nettoyage résidentiel, en profondeur, commercial, avant ou après déménagement, de locations à court terme et d’entretien régulier de Bexxy Care and Clean à Ottawa et Gatineau.",
         "Jump to a cleaning service": "Accéder à un service de nettoyage",
@@ -397,6 +405,9 @@
         "Bexxy Care and Clean provides custom cleaning quotes based on your space, priorities, and preferences.": "Bexxy Care and Clean propose des devis personnalisés selon votre espace, vos priorités et vos préférences.",
         "Request a Bexxy cleaning appointment in Ottawa or Gatineau.": "Demandez un rendez-vous de nettoyage Bexxy à Ottawa ou Gatineau.",
         "How Bexxy Care and Clean handles information submitted through its booking form.": "Comment Bexxy Care and Clean traite les renseignements transmis au moyen de son formulaire de réservation.",
+        "Cleaning products arranged beside a bathroom sink": "Produits de nettoyage disposés près d’un lavabo",
+        "Bathroom sink and vanity with a clear, wiped surface": "Lavabo et meuble-lavabo avec une surface propre et essuyée",
+        "Clean toilet and tiled bathroom floor": "Toilette propre et plancher de salle de bain carrelé",
         "Your information matters": "Vos renseignements sont importants"
     };
     const normalizedTranslations = Object.fromEntries(
@@ -451,7 +462,7 @@
             "Custom cleaning quotes — Bexxy Care and Clean": "Devis personnalisés de nettoyage — Bexxy Care and Clean",
             "Book a cleaning — Bexxy Care and Clean": "Réserver un nettoyage — Bexxy Care and Clean",
             "Privacy notice — Bexxy Care and Clean": "Avis de confidentialité — Bexxy Care and Clean",
-            "Bexxy Care and Clean — Ottawa & Gatineau": "Bexxy Care and Clean — Ottawa et Gatineau"
+            "Bexxy Care and Clean | Cleaning in Ottawa & Gatineau": "Bexxy Care and Clean | Nettoyage à Ottawa et Gatineau"
         };
         document.title = french ? (titles[title] || title) : (Object.keys(titles).find(key => titles[key] === title) || title);
 
